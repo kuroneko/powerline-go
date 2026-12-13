@@ -68,6 +68,7 @@ func checkForRbenvOutput() (string, error) {
 	if err != nil {
 		return "", errors.New("Not found in rbenv output")
 	}
+	out = strings.TrimRight(out, "\r\n")
 	items := strings.Split(out, " ")
 	if len(items) <= 0 {
 		return "", errors.New("Not found in rbenv output")
@@ -95,9 +96,12 @@ func segmentRbenv(p *powerline) []pwl.Segment {
 	if err != nil {
 		return []pwl.Segment{}
 	}
+	if segment == "system" {
+		return []pwl.Segment{}
+	}
 	return []pwl.Segment{{
 		Name:       "rbenv",
-		Content:    segment,
+		Content:    p.symbols.RvmIndicator + " " + segment,
 		Foreground: p.theme.TimeFg,
 		Background: p.theme.TimeBg,
 	}}
