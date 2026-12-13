@@ -2,7 +2,6 @@ package main
 
 import (
 	"errors"
-	"fmt"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -105,7 +104,7 @@ func segmentPyenv(p *powerline) []pwl.Segment {
 	}
 	return []pwl.Segment{{
 		Name:       "pyenv",
-		Content:    fmt.Sprintf("py:%s", pyVer),
+		Content:    p.symbols.VenvIndicator + " " + pyVer,
 		Foreground: p.theme.TimeFg,
 		Background: p.theme.TimeBg,
 	}}
